@@ -1,0 +1,30 @@
+{
+  "profile": "impressionist_calibrated",
+  "extends": "impressionist",
+  "status": "calibrated_partial",
+  "note": "I3（song16-impressionist task）が実測2曲（satie_gymnopedie_1.krn・debussy_des_pas_sur_la_neige.krn）から pedal.blur_intervals（D-I2-1の再検証）を実測で裏付けた記録。音源・MIDIの演奏タイミング実測は無い（kern転記のみ）ため、pedal_down_delay_ms・legato_assist_leap/ioi_sec・dyn_velocity・dyn_default・levels.rubato・timing.melody_lead_ms/arp_step_ms は本taskの実測データからは校正できない（not_calibratedに明記）。impressionist.json 本体は変更していない（手順8）。I2のblur_intervals=[1]の値そのものは変更していない（D-I3-4で未解決の緊張関係を記録するのみ）。",
+  "pedal": {
+    "status": "calibrated_partial",
+    "blur_intervals": [1],
+    "blur_intervals_note": "D-I2-1の再検証（本taskの核心）。I2はblur_intervals を [1,2] から [1] に縮小した（依頼書の字面『広げる』とは逆方向）。実曲2曲のLH低音域の隣接音程分布を実測した結果、この縮小の方向性が裏付けられた: debussy_des_pas_sur_la_neige のLHオスティナート（Db3-C3-Eb3-Db3 の繰り返し）は、隣接する2度の音程差として1半音（Db→C、24回）と2半音（Eb→Db、22回）の両方を高頻度で含む。pedal.pyの_blur_guardは『blur_intervalsに含まれる音程差の隣接低音対』にのみペダル再踏み込みを強制する（＝それ以外は濁りを維持する側に働く）実装であるため、blur_intervals=[1,2]（広げる）なら2半音の隣接対（22回）にも再踏み込みが強制され、曲の表題（雪の上の足跡）が意図する持続的な濁り（ブラー）がほぼ毎小節解除されてしまう。blur_intervals=[1]（I2の採用値）なら2半音の隣接対は再踏み込みなしで濁りを保てる。結論: 依頼書の字面『広げる』ではなく、I2が優先した『blur guardを弱める（濁りを許容する）』という目的に沿ってこの値は正しい方向に校正されている。D-I2-1は実曲検証により確定（変更不要）。",
+    "open_tension_D_I3_4": "ただし blur_intervals=[1] は Debussy自身のオスティナート核（Db→C の1半音下行）そのものにも毎小節該当するため、この値のままだと_blur_guardがこの1半音ステップ自体に毎小節発火し、曲の主要な反復figureの上で頻繁な再踏み込みが起きる可能性がある（chord_members_both()による除外は、本taskの簡略transcriptionには和声注釈が無いため機械的に検証できていない）。[1,2]は2半音側を悪化させ、[]（空）はOOS-I2-2で動作未検証のまま。本taskでは[1]を維持し、この緊張関係を未解決のD判断として記録するのみとする（blur_intervals自体の値は変更しない）。",
+    "corpus_evidence": {
+      "satie_gymnopedie_1": {
+        "lh_low_register_adjacent_interval_counts": {"0": 58, "2": 10, "3": 47, "4": 36, "5": 11, "7": 30, "9": 19, "10": 3, "12": 11},
+        "note": "静的な和声（maj7系の色彩和音の保続）が中心で、隣接1〜2半音の衝突はほぼ無い（全音階的な3〜9半音の跳躍・順次が主）。"
+      },
+      "debussy_des_pas_sur_la_neige": {
+        "lh_low_register_adjacent_interval_counts": {"0": 17, "1": 24, "2": 22, "3": 16},
+        "note": "オスティナート核そのものが1半音・2半音の隣接音程を高頻度に含む（曲全体を通じて反復）。"
+      },
+      "measurement_method": "song16/corpus/calibrate_impressionist.py が出す lh の note 列（from_kern_bars 相当）を、onset順に並べて隣接差分の半音数を数えた簡易スクリプト（本ファイルの一部として run_python 内で実行。calibrate_impressionist.py 本体には同梱していない集計のため、再現する場合は record.json の lh.pitch_seq_patterns 等とあわせて手動で確認すること）。"
+    }
+  },
+  "not_calibrated": {
+    "pedal_down_delay_ms": "打鍵の速さに依存する演奏タイミング量。kern転記（静的な楽譜）からは測れない（音源・MIDI実測が必要）。",
+    "legato_assist_leap": "pedal.pyの_legato_assistはslur_start>0の音のみを対象にするが、本task転記2曲にはスラー（slur_start）を付けていない（手順1は両手の音符・拍子・調号のみを要求）。したがってこの2曲のデータでlegato_assist_leapを校正しても、実装の発火条件（スラー）と噛み合わない疑似校正になるため、見送った。",
+    "dyn_velocity / dyn_default": "**dynam スピンを本task転記に含めていない（手順1はkernの両手音符が対象）。強弱記号の実測データが無いため校正不可。",
+    "levels.rubato": "テンポの揺れはMIDI/音源の実測が必要。kernの音価だけでは測れない。",
+    "timing.melody_lead_ms / arp_step_ms": "演奏タイミング量。kern転記のみでは測れない。"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "profile": "impressionist_calibrated",
+  "extends": "impressionist",
+  "status": "calibrated_partial",
+  "note": "I3（song16-impressionist task）による実測2曲（satie_gymnopedie_1・debussy_des_pas_sur_la_neige）＋既存コーパス（chopin_waltz_em_b56）の3曲分布からの校正上書き。calibrate.py の profile_overlay() と同じパターン（extends で impressionist.json に重ねる）。I1・I2が作った impressionist.json 本体は直接変更していない（手順8）。校正できたのは s6 の2項目のみ（articulation_gap_bars・texture_variety.min_effective_types）。s4.budgets・scale_sets・s5 等は、実測2曲が抜粋（24小節・20小節）かつ和声注釈（harm:）や音の集合宣言を伴わないため、S4のW2xxx系（和声・フレーズ）やscale_setsの数値を本taskの実測から直接校正することはできない（D-I3-1参照）。",
+  "s2": {
+    "status": "calibrated_partial",
+    "harm_required": false,
+    "harm_required_source": "D-F3-1: impressionist から継承（本プロファイルで変更していない）。I5 satie_homage 用に実測した2曲（satie_gymnopedie_1・debussy_des_pas_sur_la_neige）もharm:注釈を伴わない抜粋であるため、harm必須を課す根拠データが無く、I1の判断（印象派はharm:を必須にしない）をそのまま維持する。"
+  },
+  "s6": {
+    "status": "calibrated_partial",
+    "note": "articulation_gap_bars は3曲（chopin_waltz_em_b56・satie_gymnopedie_1・debussy_des_pas_sur_la_neige）のrh_articulation.longest_unmarked_runのmax+1で校正。texture_variety は3曲のlh.effective_typesのmin×0.75で校正した値を機械的に出したが、この値（0.75）は effective_types の理論的最小値1.0を下回るため、enabledにしてもW2961が発火し得ない（D-I3-2参照）。したがってI1の判断（texture_variety.enabled=false）を維持し、min_effective_typesは参考値として記録するのみでenabledはfalseのままとする。",
+    "articulation_gap_bars": 21,
+    "articulation_gap_bars_source": "D-I3-3: max_plus (add=1)。コーパス3曲の rh_articulation.longest_unmarked_run の最大値（satie_gymnopedie_1=20小節、debussy_des_pas_sur_la_neige=14、chopin_waltz_em_b56=8）に+1。I1の暫定値24（ベートーヴェン初期の9小節を単純に2.7倍しただけ、根拠なし）を、実測に基づく21に置き換える。21<24なので、この校正はI1の暫定値よりわずかに厳しくなる方向（暫定24は結果的に妥当域に入っていたが、根拠は実測ではなかった）。",
+    "texture_variety": {
+      "enabled": false,
+      "scope": ["sonata", "sonatina"],
+      "min_effective_types": 0.75,
+      "min_effective_types_source": "D-I3-2: min_times (factor=0.75)。コーパス3曲のlh.effective_typesの最小値（debussy_des_pas_sur_la_neige=1.0。LHオスティナートが全曲同一のonset型のため、エントロピー0でeffective_types理論的最小値1.0に一致）×0.75=0.75。この値は1.0未満なので、texture_variety.enabledをtrueにしてもW2961は理論上絶対に発火しない（effective_typesは定義上1.0以上）。enabledはI1の判断（false）を維持し、min_effective_typesは『このコーパスでは意味を持たない値になる』という事実の記録として残す。",
+      "note": "scope=[sonata, sonatina] は impressionist.json から継承（空振りだが変更していない。D-I1-9参照）。"
+    }
+  },
+  "calibration": [
+    {
+      "key": "s6.articulation_gap_bars",
+      "value": 21,
+      "rule": "max_plus",
+      "add": 1,
+      "corpus": [
+        {"id": "chopin_waltz_em_b56", "value": 8},
+        {"id": "satie_gymnopedie_1", "value": 20},
+        {"id": "debussy_des_pas_sur_la_neige", "value": 14}
+      ]
+    },
+    {
+      "key": "s6.texture_variety.min_effective_types",
+      "value": 0.75,
+      "rule": "min_times",
+      "factor": 0.75,
+      "corpus": [
+        {"id": "chopin_waltz_em_b56", "value": 3.6691},
+        {"id": "satie_gymnopedie_1", "value": 1.4114},
+        {"id": "debussy_des_pas_sur_la_neige", "value": 1.0}
+      ]
+    }
+  ],
+  "not_calibrated": {
+    "s4.budgets": "実測2曲は24/20小節の抜粋で、harm:注釈を伴う完全な和声分析データを作っていないため、W2110/W2111/W2201系の実測頻度を数えられない。I1の暫定値（uncalibrated、根拠は様式的な予算の引き上げのみ）のまま。",
+    "scale_sets": "O-I1-3の制約（音の集合宣言構文がspec/実装に存在しない）は本taskでも解消していない。実測2曲のpitch_setから『全音音階・五音音階が実際に使われている』ことは譜面上確認できるが、lintエンジンがこれを読む構文がないため、プロファイルの数値として校正する先がない。scale_sets.sets辞書の内容は変更していない。",
+    "s5": "終止の地図（cadences）は実測2曲でも空のまま（I1のD-I1-5の方針を維持）。theta/patch_max/coverage_band は本taskの2曲のみでは動機の変容を測るデータが作れず、beethoven_early由来の値を校正していない。"
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "profile": "calibrated_chopin_b56",
+ "extends": "beethoven_early",
+ "status": "calibrated_partial",
+ "note": "v0.9 の校正（M1）。コーパスは1曲（ショパン B.56）だけなので、分布ではなく1点からの校正。ここに無いキーは beethoven_early（未校正）のまま。s6 は extends が浅い上書きなので、s6 の全キーをここに書いている",
+ "calibration": [
+  {
+   "key": "s6.texture_variety.min_effective_types",
+   "value": 2.7518,
+   "rule": "min_times",
+   "factor": 0.75,
+   "corpus": [
+    {
+     "id": "chopin_waltz_em_b56",
+     "value": 3.6691
+    }
+   ],
+   "factor_status": "judgement（未校正）"
+  },
+  {
+   "key": "s6.articulation_gap_bars",
+   "value": 9,
+   "rule": "max_plus",
+   "add": 1,
+   "provisional": 12,
+   "corpus": [
+    {
+     "id": "chopin_waltz_em_b56",
+     "value": 8
+    }
+   ]
+  }
+ ],
+ "s6": {
+  "status": "calibrated_partial",
+  "note": "articulation_gap_bars と texture_variety.min_effective_types だけ校正済み（chopin_waltz_em_b56）。ほかは v0.8 の仮値",
+  "articulation_gap_bars": 9,
+  "count_ornaments": false,
+  "articulation_roles": [
+   "melody"
+  ],
+  "texture_variety": {
+   "enabled": true,
+   "scope": [
+    "sonata",
+    "sonatina"
+   ],
+   "min_effective_types": 2.7518,
+   "source": "chopin_waltz_em_b56 の左手の onset 型の実効数 3.6691 × 0.75"
+  }
+ }
+}

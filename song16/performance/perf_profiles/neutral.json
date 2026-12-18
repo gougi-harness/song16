@@ -1,0 +1,12 @@
+{
+  "profile": "neutral",
+  "status": "fixed",
+  "note": "中立モード。v0.4/v0.5 の MIDI（render）をそのまま再現する（演奏層の規則は使わない）。数値は song16/perf.py と views.tempo_map の暫定値",
+  "neutral": true,
+  "defaults": {
+    "rubato": "none",
+    "pedal": "off",
+    "lead": "off",
+    "arch": "off"
+  }
+}

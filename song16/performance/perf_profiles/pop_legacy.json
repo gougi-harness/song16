@@ -1,0 +1,65 @@
+{
+  "profile": "pop_legacy",
+  "extends": "generic",
+  "status": "uncalibrated",
+  "note": "1.x 互換（README D-61・D-79 の velocity、gate 1.0）。swing・humanize は v0.4 と同じく掛けない（既定 0）",
+  "defaults": {
+    "rubato": "none",
+    "pedal": "off",
+    "lead": "off",
+    "arch": "off"
+  },
+  "dynamics": {
+    "dyn_velocity": {
+      "ppp": 36,
+      "pp": 48,
+      "p": 60,
+      "mp": 72,
+      "mf": 84,
+      "f": 98,
+      "ff": 112,
+      "fff": 124
+    },
+    "artic_add": {
+      "accent": 18,
+      "marcato": 16,
+      "tenuto": 0,
+      "staccato": 0,
+      "staccatissimo": 0,
+      "ghost": -20
+    },
+    "grid_accent_add": 15,
+    "grid_ghost_add": -25,
+    "metric_add": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v_range": [
+      28,
+      124
+    ]
+  },
+  "articulation": {
+    "gate_default": 1.0,
+    "slur": 1.0,
+    "slur_last": 1.0,
+    "staccato": 1.0,
+    "staccatissimo": 1.0,
+    "portato": 1.0,
+    "tenuto": 1.0,
+    "legato_overlap_ms": 0,
+    "restrike_gap_ms": 0
+  },
+  "timing": {
+    "humanize_ms": 0,
+    "melody_lead_ms": 0
+  },
+  "tempo": {
+    "fermata_approach": 1.0,
+    "fermata_gap_sec": 0.0
+  }
+}

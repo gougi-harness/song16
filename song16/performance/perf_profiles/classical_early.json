@@ -1,0 +1,194 @@
+{
+  "profile": "classical_early",
+  "extends": "generic",
+  "status": "uncalibrated",
+  "note": "演奏層 §12.2 の初期値（未校正）。ベートーヴェン初期を想定",
+  "levels": {
+    "rubato": {
+      "none": 0.0,
+      "light": 0.02,
+      "moderate": 0.05
+    }
+  },
+  "defaults": {
+    "rubato": "light",
+    "pedal": "auto",
+    "lead": "on",
+    "arch": "on"
+  },
+  "tempo": {
+    "rit_ratio": {
+      "poco": 0.9,
+      "normal": 0.8,
+      "molto": 0.65
+    },
+    "rit_q": 2.0,
+    "accel_ratio": {
+      "poco": 1.07,
+      "normal": 1.15,
+      "molto": 1.3
+    },
+    "accel_q": 1.0,
+    "a_tempo_ease_beats": 0,
+    "fermata_factor": {
+      "normal": 2.0,
+      "short": 1.5,
+      "long": 3.0,
+      "final": 2.5
+    },
+    "fermata_approach": 0.92,
+    "fermata_gap_sec": 0.12,
+    "caesura_beats": 0.5,
+    "breath_beats": 0.25,
+    "cad_rit": {
+      "PAC": [
+        2,
+        0.95
+      ],
+      "IAC": [
+        2,
+        0.97
+      ],
+      "HC": [
+        1,
+        0.96
+      ],
+      "DC": [
+        2,
+        0.95
+      ],
+      "section_PAC": [
+        4,
+        0.92
+      ],
+      "final_PAC": [
+        8,
+        0.82
+      ]
+    },
+    "phrase_end_stretch": 1.06,
+    "agogic_stretch": 1.04,
+    "seam_gap_sec": 0.05,
+    "rule_tempo_range": [
+      0.85,
+      1.06
+    ],
+    "rule_tempo_final_min": 0.75,
+    "rule_tempo_slope": 0.06
+  },
+  "dynamics": {
+    "dyn_velocity": {
+      "ppp": 24,
+      "pp": 36,
+      "p": 50,
+      "mp": 62,
+      "mf": 74,
+      "f": 88,
+      "ff": 102,
+      "fff": 114
+    },
+    "dyn_default": "mf",
+    "hairpin_curve": "linear",
+    "open_hairpin_bars": 2,
+    "accent_add": {
+      "sf": 18,
+      "fz": 18,
+      "sfz": 22,
+      "rfz": 14,
+      "sfp": 18
+    },
+    "artic_add": {
+      "accent": 10,
+      "marcato": 16,
+      "tenuto": 4,
+      "staccato": -2,
+      "staccatissimo": -4,
+      "ghost": -18
+    },
+    "arch_dyn_amp": 8,
+    "peak_add": 4,
+    "metric_add": [
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "figuration_decay": -3,
+    "register_up": 0.4,
+    "register_up_cap": 5,
+    "register_down": 0.2,
+    "register_down_cap": 3,
+    "tension_add": 2,
+    "resolution_add": -3,
+    "appoggiatura_add": 6,
+    "resolution_note_add": -4,
+    "repeat_decay": -2,
+    "repeat_decay_cap": -6,
+    "role_add": {
+      "melody": 6,
+      "inner": -4,
+      "accomp": -6,
+      "bass": -2,
+      "figuration": -2
+    },
+    "voicing_top": 4,
+    "voicing_bass": 2,
+    "voicing_inner": -2,
+    "ornament_add": {
+      "first": 4,
+      "rest": -6,
+      "last": -2
+    },
+    "rule_dyn_cap": 10,
+    "v_range": [
+      20,
+      118
+    ]
+  },
+  "timing": {
+    "grace_align": "on",
+    "grace_ms": 70,
+    "grace_multi_ms": 50,
+    "trill_rate": 12,
+    "trill_start": "upper",
+    "mordent_ms": 60,
+    "arp_step_ms": 25,
+    "arp_max_ms": 150,
+    "arp_align": "start",
+    "melody_lead_ms": 12,
+    "humanize_ms": 0,
+    "rule_offset_cap_ms": 30,
+    "min_ioi_ms": 15
+  },
+  "articulation": {
+    "gate_default": 0.92,
+    "legato_overlap_ms": 25,
+    "slur_last": 0.85,
+    "staccato": 0.5,
+    "staccato_max_sec": 0.22,
+    "staccatissimo": 0.3,
+    "staccatissimo_max_sec": 0.12,
+    "portato": 0.75,
+    "tenuto": 1.0,
+    "phrase_end_gate": 0.85,
+    "restrike_gap_ms": 20,
+    "min_sound_sec": 0.04
+  },
+  "pedal": {
+    "pedal_down_delay_ms": 50,
+    "rest_release_beats": 1,
+    "final_release_sec": 0.6,
+    "blur_register": "C4",
+    "blur_intervals": [
+      1,
+      2
+    ],
+    "legato_assist_leap": 10,
+    "legato_assist_ioi_sec": 0.35,
+    "auto_min_span_beats": 1,
+    "auto_tempo_max": 132,
+    "auto_scale_run_steps": 3
+  }
+}

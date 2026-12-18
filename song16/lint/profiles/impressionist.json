@@ -1,0 +1,120 @@
+{
+  "profile": "impressionist",
+  "extends": "beethoven_early",
+  "status": "uncalibrated",
+  "note": "I1（song16-impressionist-instruction-20261128.md）向けの新規プロファイル。土台は同梱 v1.0.1 の beethoven_early.json（基準プロファイル）。romantic_piano.json と同様、extends で浅く上書きする形（engine.load_profile は dict.update のみで、s4/s6 のようなネストしたキーは丸ごと置き換わる。D-I1-7 参照）。数値の出典は3種類: (a) lint 仕様 §13〜§18 由来でそのまま継承（beethoven_early から変えていないもの）、(b) このプロファイルで新規に緩めた値（根拠は各キー直下の _why もしくは本ファイルのコメント代わりの note）、(c) I3 で実曲2曲（サティ ジムノペディ第1番／ドビュッシー ピアノ曲1曲）から校正される予定の値（ここでは暫定値であることを明記）。I3 はこの note を読んで、(c) の値を校正後の calibrated_impressionist_*.json 等に差し替える想定。",
+  "era_range": ["impressionist"],
+  "period": "impressionist",
+  "instrument": "piano_c1900",
+  "range": ["A0", "C8"],
+  "s2": {
+    "harm_required": false,
+    "status": "uncalibrated",
+    "note": "D-F3-1: 印象派は harm: 注釈（和声分析）を必須にしない。A・A2 節など harm 行を持たない曲（I5 satie_homage 等）が S2(E2100) で不合格にならないようにする。古典派プロファイル（beethoven_early 等）はこのキーを書かないため、engine.py 側のフォールバック（true=必須）で従来どおり E2100 が有効。S5 の終止の地図（I1 の要求）とは別軸の切り替えで、プロファイル単位にのみ効く。"
+  },
+  "s4": {
+    "budgets": {
+      "W2110": 1, "W2111": 4, "W2112": 2, "W2120": 4, "W2121": 2, "W2122": 2, "W2131": 1,
+      "W2132": 0, "W2201": 8, "W2202": 4, "W2203": 4, "W2205": 8, "W2206": 4, "W2207": 1,
+      "W2210.outer": 4, "W2210.inner": 6, "W2211.outer": 4, "W2211.inner": 6, "W2215": 2,
+      "W2301": 0, "W2302": 2, "W2303": 0, "W2304": 0, "W2305": 1, "W2307": 1,
+      "W2501": 4, "W2503": 2
+    },
+    "budgets_why": "W2201/W2203/W2205/W2206（並行5度・8度の各種）と W2210/W2211（導音・7音の未解決）、W2111（構成音の3度・7度不足＝9/11/13度などの未解決付加音がここにしかフックできない。D-I1-2参照）、W2501（鳴っている調のずれ＝全音音階・教会旋法・五音音階だと素の調判定からずれやすい）を、同じ基準プロファイルの値（すべて 0〜2）から大きく引き上げた。引き上げ幅は依頼書I1の『様式として宣言できる』という要求を満たすための暫定値であり、根拠データがない（D-I1-3）。I3の実曲2曲の測定値で置き換える前提（status: uncalibrated のまま）。W2132（6-4終止の弱拍化）とW2301（フレーズ頂点2回）は古典的フレーズ構造にのみ関係するため beethoven_early のまま変えていない。",
+    "s_max": 8.0,
+    "w2110_ratio_error": 0.45,
+    "melody_leap_semis": 9,
+    "melody_step_band": [0.10, 1.0],
+    "melody_min_intervals": 4,
+    "melody_min_notes": 4,
+    "melody_range": [4, 30],
+    "repeat_max": 8,
+    "spacing_max": 24,
+    "key_window_bars": 4,
+    "key_delta": 0.22,
+    "key_min_windows": 3,
+    "note": "s_max を 4.0→8.0 に倍増（budgetsを緩めた結果の帳尻合わせで、根拠は無し。D-I1-4）。melody_step_band の下限を0.25→0.10にし、分散和音主体の旋律（全音音階の分散など）でW2303（順次進行比率が低い）が出にくいようにした。key_delta を0.10→0.22、key_min_windows を2→3にし、調が薄い書法でW2501が出にくいようにした。これらは全部 (b) の暫定値。"
+  },
+  "scale_sets": {
+    "status": "uncalibrated",
+    "note": "D-I1-1: song16 1.6/1.7 の構文には音の集合（全音音階・教会旋法・五音音階など）を宣言する専用の記譜要素が存在しない（spec-1.6-part1-2.md に scale/mode 宣言の構文なし。確認済み）。したがって、ここでは『プロファイルが認識する音の集合の名前と音程パターン』だけを定義し、実際にセクション単位で宣言する構文は、既存の lint 予約語 `lint:` 行を流用した新規構文として下で提案する（代替案はこの D メモの下）。採用した構文は次の2点: (1) ヘッダ付近に `lint: scale=<name>@<section> degrees=0,2,4,6,8,10` のように宣言し、S4 の非和声音判定（nct）がこの集合に属する音を和声音と同様に『非和声音ではない』と扱えるようにする（エンジン側は未実装。D-I1-1-b）。(2) 代わりに `harm:` 行自体を、全音音階などの平行和音としてそのまま書き、非和声音判定を実質的に無効化する（既存の harm: 構文だけで済むので実装不要）。I1の時点ではコードは実装しない（指示どおり『実行はしない。書くだけ』）ため、この scale_sets ブロックは次工程（I3以降の実装フェーズ）が使うための『名前→音程パターン』の辞書と、(1)(2)の代替案のメモに留める。",
+    "sets": {
+      "whole_tone": {
+        "display_name": "全音音階",
+        "degrees_semitones": [0, 2, 4, 6, 8, 10],
+        "variants": ["whole_tone_0", "whole_tone_1"],
+        "typical_use": "平行和音（特に増三和音・属七の平行移動）、水の描写、ドビュッシーの前奏曲に多い"
+      },
+      "pentatonic_major": {
+        "display_name": "五音音階（長音階ベース）",
+        "degrees_semitones": [0, 2, 4, 7, 9],
+        "typical_use": "東洋趣味の旋律、鐘・水の描写"
+      },
+      "dorian": {
+        "display_name": "教会旋法: ドリア",
+        "degrees_semitones": [0, 2, 3, 5, 7, 9, 10],
+        "typical_use": "サティの《ジムノペディ》系の静的な旋律"
+      },
+      "phrygian": {
+        "display_name": "教会旋法: フリギア",
+        "degrees_semitones": [0, 1, 3, 5, 7, 8, 10],
+        "typical_use": "異国趣味、旋法的な半終止"
+      },
+      "lydian": {
+        "display_name": "教会旋法: リディア",
+        "degrees_semitones": [0, 2, 4, 6, 7, 9, 11],
+        "typical_use": "浮遊感のある旋律線"
+      },
+      "mixolydian": {
+        "display_name": "教会旋法: ミクソリディア",
+        "degrees_semitones": [0, 2, 4, 5, 7, 9, 10],
+        "typical_use": "民謡調の主題"
+      },
+      "octatonic": {
+        "display_name": "八音音階（全半音階）",
+        "degrees_semitones": [0, 1, 3, 4, 6, 7, 9, 10],
+        "typical_use": "減七の系列の拡張、劇的な場面（印象派では限定的）"
+      }
+    }
+  },
+  "s5": {
+    "status": "uncalibrated",
+    "note": "終止の地図（form_templates の cadences）を空にして、形式照合の必須条件からは外す（依頼書I1『終止の地図を必須にしない』）。ただし form_templates そのものは削除せず、roles/keys は beethoven_early を参考にした緩い雛形を残す（将来 free 形式以外で使う可能性のため。D-I1-5）。s5.ending（曲の終わりの響きの検査、A4）は enabled=false にして、無調・曖昧な終わり方を許容する。theta/patch_max/coverage_band 等は beethoven_early の値をそのまま継承（印象派の動機の変容や被覆率を測るデータが無いため、変更しない。D-I1-6）。",
+    "theta": {"low": 0.35, "rep": 0.70, "var": 0.45, "con": 0.55, "rho": 0.30},
+    "patch_max": {"return": 0.5, "subordinate": 0.6, "default": 0.75},
+    "coverage_band": {"theme": [0.2, 1.0], "transition": [0.1, 1.0], "development": [0.3, 1.0], "default": [0.0, 1.0]},
+    "inference_ops": ["rep", "real", "tonal", "inv", "aug", "dim", "frag", "seq"],
+    "rhythm_tol": 1,
+    "kime_tol": 1,
+    "restate_free_tail_bars": 2,
+    "w2407_weight_in": {"ant": 2, "pres": 2, "trans": 2},
+    "w2604_ratio": 0.5,
+    "literal_run": 3,
+    "variety_min": 2,
+    "ending": {"enabled": false, "status": "uncalibrated",
+               "note": "A4（曲の終わりの響きの検査）を無効化。印象派は主和音に解決しない終わり方（並行和音の消え入りなど）を様式として許すため（依頼書I1）。"},
+    "form_templates": {
+      "free": {"roles": "F+", "keys": {}, "cadences": {}},
+      "impressionist_piece": {"roles": "P (B|P)* CO?", "keys": {},
+                               "cadences": {},
+                               "note": "依頼書I1『終止の地図を必須にしない』をそのまま反映。cadences を空にすると、このテンプレートが選ばれた役割列には PAC 等の必須終止条件が課されない。古典派の form_templates（rounded_binary 等）はここに書かず、beethoven_early から継承したものをそのまま残す。D-I1-5。"}
+    }
+  },
+  "s6": {
+    "status": "uncalibrated",
+    "note": "v1.0.1 の DEFAULT_S6 / DEFAULT_TEXTURE を土台に、反復の下限（依頼書I1『W2961・W2963系は下げるか宣言で切れるように』）を緩めた。s6 は extends が浅い上書きのため、calibrated_chopin_b56.json と同様にキーを全部ここに書く（D-I1-7、beethoven_early.json の s6 コメントを参照）。",
+    "articulation_gap_bars": 24,
+    "articulation_gap_bars_source": "D-I1-8（暫定値）: beethoven_early の 9 小節（chopin_waltz_em_b56 由来）を単純に約2.7倍（切り上げ24）しただけで、印象派の実曲からの根拠はない。サティ《ジムノペディ》第1番は息の長いレガート主体で、スラー等の奏法記号そのものが疎である可能性が高く、この閾値を超えて鳴り続ける区間が普通に出ると想定している。I3で実測して置き換える。",
+    "count_ornaments": false,
+    "articulation_roles": ["melody"],
+    "texture_variety": {
+      "enabled": false,
+      "scope": ["sonata", "sonatina"],
+      "min_effective_types": null,
+      "note": "依頼書I1『多様性の下限（W2961・W2963系）は、このプロファイルでは下げるか、宣言で切れること』への対応として、既定で enabled=false にして W2961 を発火させない（calibrated_chopin_b56.json のように有効化した上で下限を下げる方式も検討したが、印象派はソナタ形式を前提にしないことが多く、scope=[sonata, sonatina] 自体が空振りになりやすいため、まず切ることを選んだ。代替案: 新しい scope 名（例: 'impressionist_piece'）を texture_variety.scope に追加し、min_effective_types を実測の0.5倍程度に設定して『有効だが緩い』状態にする。どちらを採るかはD-I1-9。I3で判断材料ができる。"
+    },
+    "switch_check": false,
+    "switch_forms": ["sonata", "sonatina"],
+    "switch_check_note": "W2963（P/S/D の左手の様式の切り替え）は、ソナタ形式の対照構造を前提にした規則。印象派はP/S/D区分自体を持たない自由形式が多いため switch_check=false にして無効化（依頼書I1）。ソナタ形式で書く場合は true に戻せる。"
+  }
+}

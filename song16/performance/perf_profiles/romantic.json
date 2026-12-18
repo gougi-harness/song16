@@ -1,0 +1,28 @@
+{
+  "profile": "romantic",
+  "extends": "classical_early",
+  "status": "uncalibrated",
+  "note": "演奏層 §12.2 の上書き例（ショパン風。未校正）",
+  "levels": {
+    "rubato": {
+      "none": 0.0,
+      "light": 0.04,
+      "moderate": 0.08
+    }
+  },
+  "defaults": {
+    "pedal": "harmony"
+  },
+  "dynamics": {
+    "hairpin_curve": "smooth",
+    "rule_dyn_cap": 16
+  },
+  "timing": {
+    "grace_align": "before",
+    "arp_step_ms": 35,
+    "melody_lead_ms": 25
+  },
+  "pedal": {
+    "pedal_down_delay_ms": 70
+  }
+}

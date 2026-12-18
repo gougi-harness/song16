@@ -1,0 +1,12 @@
+{
+  "profile": "romantic_piano",
+  "extends": "beethoven_early",
+  "status": "uncalibrated",
+  "note": "v0.7 の土台（項目6）: 時代・楽器を分けたプロファイルの例。ショパン期のピアノを想定した音域だけを上書きする。ほかの数値は beethoven_early のまま（未校正）",
+  "period": "romantic",
+  "instrument": "piano_c1840",
+  "range": [
+    "A0",
+    "A7"
+  ]
+}

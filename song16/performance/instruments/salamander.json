@@ -1,0 +1,7 @@
+{
+  "instrument": "salamander",
+  "status": "uncalibrated",
+  "note": "音源ごとの校正表（演奏層 §7.4・§15 #8）。velocity_curve は [[入力, 出力], …] の折れ線。null は恒等（未測定）",
+  "velocity_curve": null,
+  "half_pedal_supported": false
+}

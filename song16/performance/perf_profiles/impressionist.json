@@ -1,0 +1,41 @@
+{
+  "profile": "impressionist",
+  "extends": "romantic",
+  "status": "uncalibrated",
+  "note": "依頼書 song16-impressionist-instruction-20261128.md のI2節に基づく初期値（未校正）。ペダルは「滲ませる側」に倒す方針：非和声音での踏み替え（blur guard）を弱める/切れるようにする。強弱の既定も romantic/classical_early より柔らかめにする。数値はすべて未校正（uncalibrated）。extends は romantic（演奏層 §12.2 の上書き例に最も近い手本）。 I3で実曲（サティ/ドビュッシー想定）から校正され得る値: pedal.blur_intervals（非和声音をどこまで保持するか。曲の声部密度・和声の滲み方に依存）, pedal.pedal_down_delay_ms（踏み込みの速さ。印象派の打鍵の軽さに依存）, pedal.legato_assist_leap / legato_assist_ioi_sec（跳躍補助。旋律の跳躍頻度に依存）, dynamics.dyn_velocity 全体（曲の強弱レンジ。実測velocity分布から校正可能）, dynamics.dyn_default（無指定時の基準強弱）, levels.rubato（light/moderateの量。実測テンポ揺れから校正可能）, timing.melody_lead_ms / arp_step_ms（旋律先行・アルペジオ展開の間隔）。D判断は _notes/i2_summary.md に記載。",
+  "levels": {
+    "rubato": {
+      "none": 0.0,
+      "light": 0.03,
+      "moderate": 0.06
+    }
+  },
+  "defaults": {
+    "pedal": "auto"
+  },
+  "dynamics": {
+    "dyn_velocity": {
+      "ppp": 20,
+      "pp": 30,
+      "p": 42,
+      "mp": 54,
+      "mf": 64,
+      "f": 76,
+      "ff": 88,
+      "fff": 98
+    },
+    "dyn_default": "mp",
+    "rule_dyn_cap": 12
+  },
+  "timing": {
+    "melody_lead_ms": 15,
+    "arp_step_ms": 40
+  },
+  "pedal": {
+    "pedal_down_delay_ms": 90,
+    "blur_intervals": [
+      1
+    ],
+    "blur_guard_ostinato_exempt": true
+  }
+}

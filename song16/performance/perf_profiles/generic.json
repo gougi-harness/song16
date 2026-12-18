@@ -1,0 +1,198 @@
+{
+  "profile": "generic",
+  "status": "uncalibrated",
+  "note": "ジャンルに共通。楽譜の記号の変換だけを行い、規則の加減は 0、ペダルは off（演奏層 §12.1）",
+  "levels": {
+    "rubato": {
+      "none": 0.0,
+      "light": 0.0,
+      "moderate": 0.0
+    }
+  },
+  "defaults": {
+    "rubato": "none",
+    "pedal": "off",
+    "lead": "off",
+    "arch": "off"
+  },
+  "tempo": {
+    "tempo_words": {
+      "largo": 50,
+      "adagio": 60,
+      "andante": 76,
+      "andantino": 84,
+      "moderato": 100,
+      "allegretto": 108,
+      "allegro": 132,
+      "vivace": 152,
+      "presto": 176
+    },
+    "rit_ratio": {
+      "poco": 0.9,
+      "normal": 0.8,
+      "molto": 0.65
+    },
+    "rit_q": 2.0,
+    "accel_ratio": {
+      "poco": 1.07,
+      "normal": 1.15,
+      "molto": 1.3
+    },
+    "accel_q": 1.0,
+    "a_tempo_ease_beats": 0,
+    "meno_ratio": 0.85,
+    "piu_ratio": 1.15,
+    "fermata_factor": {
+      "normal": 2.0,
+      "short": 1.5,
+      "long": 3.0,
+      "final": 2.5
+    },
+    "fermata_approach": 0.92,
+    "fermata_gap_sec": 0.12,
+    "caesura_beats": 0.5,
+    "breath_beats": 0.25,
+    "cad_rit": {},
+    "phrase_end_stretch": 1.0,
+    "agogic_stretch": 1.0,
+    "seam_gap_sec": 0.0,
+    "rule_tempo_range": [
+      0.85,
+      1.06
+    ],
+    "rule_tempo_final_min": 0.75,
+    "rule_tempo_slope": 0.06,
+    "tempo_grid": 48
+  },
+  "dynamics": {
+    "dyn_velocity": {
+      "ppp": 24,
+      "pp": 36,
+      "p": 50,
+      "mp": 62,
+      "mf": 74,
+      "f": 88,
+      "ff": 102,
+      "fff": 114
+    },
+    "dyn_default": "mf",
+    "hairpin_curve": "linear",
+    "open_hairpin_bars": 2,
+    "open_hairpin_search_bars": 4,
+    "accent_add": {
+      "sf": 18,
+      "fz": 18,
+      "sfz": 22,
+      "rfz": 14,
+      "sfp": 18
+    },
+    "rfz_cap": 124,
+    "artic_add": {
+      "accent": 10,
+      "marcato": 16,
+      "tenuto": 4,
+      "staccato": -2,
+      "staccatissimo": -4,
+      "ghost": -18
+    },
+    "grid_accent_add": 15,
+    "grid_ghost_add": -25,
+    "arch_dyn_amp": 0,
+    "peak_add": 0,
+    "metric_add": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "figuration_decay": 0,
+    "register_up": 0,
+    "register_up_cap": 0,
+    "register_down": 0,
+    "register_down_cap": 0,
+    "tension_add": 0,
+    "resolution_add": 0,
+    "appoggiatura_add": 0,
+    "resolution_note_add": 0,
+    "repeat_decay": 0,
+    "repeat_decay_cap": 0,
+    "role_add": {
+      "melody": 0,
+      "inner": 0,
+      "accomp": 0,
+      "bass": 0,
+      "figuration": 0
+    },
+    "voicing_top": 0,
+    "voicing_bass": 0,
+    "voicing_inner": 0,
+    "ornament_add": {
+      "first": 0,
+      "rest": 0,
+      "last": 0
+    },
+    "bal_cap": 12,
+    "rule_dyn_cap": 10,
+    "v_range": [
+      20,
+      118
+    ]
+  },
+  "timing": {
+    "grace_align": "on",
+    "grace_ms": 70,
+    "grace_multi_ms": 50,
+    "trill_rate": 12,
+    "trill_start": "upper",
+    "mordent_ms": 60,
+    "arp_step_ms": 25,
+    "arp_max_ms": 150,
+    "arp_align": "start",
+    "melody_lead_ms": 0,
+    "humanize_ms": 0,
+    "rule_offset_cap_ms": 30,
+    "min_ioi_ms": 15
+  },
+  "articulation": {
+    "gate_default": 0.92,
+    "slur": 1.0,
+    "legato_overlap_ms": 0,
+    "slur_last": 0.85,
+    "staccato": 0.5,
+    "staccato_max_sec": null,
+    "staccatissimo": 0.3,
+    "staccatissimo_max_sec": null,
+    "portato": 0.75,
+    "tenuto": 1.0,
+    "phrase_end_gate": null,
+    "restrike_gap_ms": 0,
+    "min_sound_sec": 0.001
+  },
+  "pedal": {
+    "pedal_down_delay_ms": 50,
+    "rest_release_beats": 1,
+    "final_release_sec": 0.6,
+    "blur_register": "C4",
+    "blur_intervals": [
+      1,
+      2
+    ],
+    "legato_assist_leap": 10,
+    "legato_assist_ioi_sec": 0.35,
+    "legato_assist_down_ms": 30,
+    "auto_min_span_beats": 1,
+    "auto_tempo_max": 132,
+    "auto_scale_run_steps": 3
+  },
+  "lint": {
+    "tempo_slope_warn": 0.08,
+    "duration_warn": 0.08,
+    "dyn_range_min": 25,
+    "hairpin_reverse_steps": 2,
+    "rest_bar_warn": 1,
+    "balance_min_median": 4,
+    "balance_note": "v0.7（項目7-3）: 旋律と、同時に鳴る他の声部の velocity の差の中央値の目安（未校正。試作曲2で手で確かめた値は +8〜+11）"
+  }
+}

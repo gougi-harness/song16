@@ -1,0 +1,41 @@
+{
+  "profile": "romantic_piano_calibrated",
+  "extends": "romantic_piano",
+  "status": "calibrated_partial",
+  "note": "E2020(跳躍の時間)閾値のA'案校正。根拠コーパスは corpus/ の8件(レーン再構成3曲: h1_liszt_donjuan_ending/h2_chopin_op25_no6/h3_alkan_comme_le_vent + 原典書き起こし5ファイル: H1_liszt_donjuan_p34/p35, H2_chopin_op25_6_p42, H3_alkan_comme_le_vent_p5/p6)。実測の最小dt 0.0426秒に約1割の余裕を持たせた値(原典コーパス全体の最小dtは0.0426秒=最速レパートリーの32分グリッド量子。0.04秒はその約6%下)。d>36の0.15秒はこの8件に観測がないため、現行0.30からの判断(未校正)の仮置きのまま。leap_warn_factor(1.5)はromantic_piano→beethoven_earlyから継承し変更していない。",
+  "leap_table": [
+    [7, 0.0],
+    [12, 0.04],
+    [19, 0.04],
+    [24, 0.04],
+    [36, 0.04],
+    [999, 0.15]
+  ],
+  "calibration": [
+    {
+      "key": "s3.leap_table",
+      "value": [
+        [7, 0.0],
+        [12, 0.04],
+        [19, 0.04],
+        [24, 0.04],
+        [36, 0.04],
+        [999, 0.15]
+      ],
+      "rule": "min_times",
+      "factor": 0.94,
+      "corpus": [
+        {"id": "h1_liszt_donjuan_ending", "value": 0.0556},
+        {"id": "h2_chopin_op25_no6", "value": null},
+        {"id": "h3_alkan_comme_le_vent", "value": 0.0625},
+        {"id": "H1_liszt_donjuan_p34", "value": 0.0426},
+        {"id": "H1_liszt_donjuan_p35", "value": 0.1136},
+        {"id": "H2_chopin_op25_6_p42", "value": 0.1087},
+        {"id": "H3_alkan_comme_le_vent_p5", "value": 0.0469},
+        {"id": "H3_alkan_comme_le_vent_p6", "value": 0.0469}
+      ],
+      "factor_status": "judgement(未校正): d>36の0.15秒はこの8件に観測がないため根拠なし。他の帯(d<=36)はコーパス全体の実測最小dt 0.0426秒の約94%(0.04秒)に設定",
+      "note": "01-calibration-proposal.md の追記(原典書き起こしによる正本実測)A'案をそのまま採用。レーン再構成3曲(h1/h2/h3、小文字ファイル)はE2020の一次校正案(A案)の根拠、原典書き起こし5ファイル(H1/H2/H3、大文字始まりファイル)がA'案への改訂根拠"
+    }
+  ]
+}
