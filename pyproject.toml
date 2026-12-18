@@ -19,3 +19,7 @@ song16 = "song16.__main__:main"
 
 [tool.setuptools]
 packages = ["song16", "song16.lint", "song16.performance"]
+
+[tool.setuptools.package-data]
+"song16.lint" = ["profiles/*.json"]
+"song16.performance" = ["instruments/*.json", "perf_profiles/*.json"]
